@@ -25,13 +25,7 @@ Full index: [case-studies/README.md](case-studies/README.md)
   disclosure checklist, and states impact separately from mechanism with
   prerequisites made explicit.
 
-```mermaid
-flowchart LR
-    A[Finding reported privately] --> B[Fix / advisory / permission]
-    B --> C[Retest exact claim]
-    C --> D[Sanitized writeup]
-    D --> E[Indexed here]
-```
+**Disclosure flow:** finding reported privately → fix / advisory / permission → retest exact claim → sanitized writeup → indexed here.
 
 ## Also in this repo
 
