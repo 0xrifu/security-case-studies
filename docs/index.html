@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0xrifu — Security Case Studies</title>
-<meta name="description" content="Sanitized security case studies and methodology by 0xrifu. Published only after disclosure.">
+<title>Security Case Studies — Disclosure Index</title>
+<meta name="description" content="Evidence index of publicly disclosed security case studies. Entries appear only after a fix, a public advisory, or permission.">
 <style>
   :root{
     --bg:#0b1120; --panel:#111a2e; --panel2:#0f172a; --line:#1e293b;
@@ -26,7 +26,6 @@
   nav a:hover{color:var(--text);text-decoration:none}
   header{padding:56px 0 8px}
   header h1{font-size:40px;margin:0 0 6px}
-  header h1 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
   header p{color:var(--muted);max-width:680px;margin:0}
   .rule{width:56px;height:4px;border-radius:2px;margin-bottom:22px;
     background:linear-gradient(90deg,var(--accent),var(--accent2))}
@@ -37,30 +36,22 @@
   .dot{width:11px;height:11px;border-radius:50%;background:#334155}
   .console-title{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);margin-left:6px}
   .console-body{padding:18px}
-  .phase-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .phase-btns button{background:var(--panel);color:var(--muted);border:1px solid var(--line);
+  .stage-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .stage-btns button{background:var(--panel);color:var(--muted);border:1px solid var(--line);
     border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
-  .phase-btns button:hover{color:var(--text);border-color:#334155}
-  .phase-btns button[aria-pressed="true"]{color:#052e16;background:var(--accent);border-color:var(--accent);font-weight:600}
-  .phase-btns button:focus-visible,.copy-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-  .console-out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;min-height:120px}
+  .stage-btns button:hover{color:var(--text);border-color:#334155}
+  .stage-btns button[aria-pressed="true"]{color:#052e16;background:var(--accent);border-color:var(--accent);font-weight:600}
+  .stage-btns button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .console-out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;min-height:110px}
   .console-out .cmd{color:var(--accent)}
-  .console-out .desc{color:var(--text);margin-top:10px;font-family:inherit}
+  .console-out .desc{color:var(--text);margin-top:10px}
   .console-out .hint{color:var(--muted);margin-top:10px;font-size:13px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-  .card h3{margin:0 0 6px;font-size:17px}
-  .card p{margin:0;color:var(--muted);font-size:15px}
   .empty{border:1px dashed #334155;border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
   .empty strong{color:var(--text)}
-  ul.services{margin:0;padding-left:20px;color:var(--muted)}
-  ul.services strong{color:var(--text)}
-  .contact-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .copy-btn{background:var(--panel);color:var(--text);border:1px solid var(--line);
-    border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
-  .copy-btn:hover{border-color:#334155}
+  ul.policy{margin:0;padding-left:20px;color:var(--muted)}
+  ul.policy strong{color:var(--text)}
   footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
-  @media (max-width:640px){header h1{font-size:30px} .console-out{min-height:150px}}
+  @media (max-width:640px){header h1{font-size:30px} .console-out{min-height:140px}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -70,164 +61,110 @@
 <body>
 <nav>
   <div class="wrap">
-    <span class="brand">0xrifu</span>
-    <a href="#console">Hunt console</a>
-    <a href="#work">Selected work</a>
-    <a href="#cases">Case studies</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+    <span class="brand">case-studies</span>
+    <a href="#pipeline">Disclosure pipeline</a>
+    <a href="#index">Index</a>
+    <a href="#policy">Policy</a>
+    <a href="https://github.com/0xrifu">Profile</a>
   </div>
 </nav>
 
 <header>
   <div class="wrap">
     <div class="rule"></div>
-    <h1><span class="mono">0xrifu</span> — Security Case Studies</h1>
-    <p>Security research across smart contracts, web/API systems, and code-only
-    targets. Case studies appear here only after public disclosure — a fix
-    shipped, a public advisory, or explicit permission. Nothing about private,
-    pending, or unpatched reports is published.</p>
+    <h1>Security Case Studies</h1>
+    <p>An evidence index of publicly disclosed case studies. Entries appear
+    only after a fix ships, a public advisory appears, or the affected project
+    gives explicit permission. For profile and other work, see
+    <a href="https://github.com/0xrifu">github.com/0xrifu</a>.</p>
   </div>
 </header>
 
-<section id="console">
+<section id="pipeline">
   <div class="wrap">
-    <h2>Hunt console</h2>
+    <h2>Disclosure pipeline</h2>
     <div class="console">
       <div class="console-head">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="console-title">hunt — click a phase</span>
+        <span class="console-title">disclosure — click a stage</span>
       </div>
       <div class="console-body">
-        <div class="phase-btns" id="phaseBtns" role="group" aria-label="Hunt phases"></div>
+        <div class="stage-btns" id="stageBtns" role="group" aria-label="Disclosure stages"></div>
         <div class="console-out" id="consoleOut" aria-live="polite"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="work">
+<section id="index">
   <div class="wrap">
-    <h2>Selected public work</h2>
-    <div class="cards">
-      <div class="card">
-        <h3><a href="https://github.com/0xrifu/agent-spend-guard">Agent Spend Guard</a></h3>
-        <p>Spending policy checks for AI agents, answered privately before payment.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/0xrifu/scope-freeze-check">Scope Freeze Check</a></h3>
-        <p>Checks a scope-freeze note for completeness before a hunt starts.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/0xrifu/forkproof-kit">ForkProof Kit</a></h3>
-        <p>Fork-based proof harnesses for Ethereum security research.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com/0xrifu/allowance-guardian">Allowance Guardian</a></h3>
-        <p>Allowance monitoring and revocation guardrails.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="cases">
-  <div class="wrap">
-    <h2>Case studies</h2>
+    <h2>Index</h2>
     <div class="empty">
       <strong>No entries yet.</strong><br>
-      Entries are published only after a fix ships, a public advisory appears,
-      or the affected project gives explicit permission.
+      The first entry lands here after public disclosure, in the format of the
+      <a href="../case-studies/TEMPLATE.md">case study template</a>.
     </div>
   </div>
 </section>
 
-<section id="services">
+<section id="policy">
   <div class="wrap">
-    <h2>Services</h2>
-    <ul class="services">
-      <li><strong>Pilot scan</strong> — a focused first pass over one surface, with a short memo.</li>
-      <li><strong>Deep review</strong> — the full hunt methodology applied to a defined scope.</li>
-      <li><strong>Radar brief</strong> — variant mining against recent incidents and advisories relevant to your stack.</li>
-      <li><strong>Report-readiness check</strong> — a filing-gate review of a draft report before submission.</li>
+    <h2>Disclosure policy</h2>
+    <ul class="policy">
+      <li><strong>After disclosure only</strong> — a shipped fix, a public
+      advisory, or explicit permission from the affected project.</li>
+      <li><strong>Nothing pending</strong> — private, pending, or unpatched
+      findings are never written up: no mechanisms, no report identifiers,
+      no hints.</li>
+      <li><strong>Sanitized evidence</strong> — impact stated separately from
+      mechanism, prerequisites explicit, reproduction minimal.</li>
+      <li><strong>Method</strong> — how hunts run is documented in
+      <a href="../methodology.md">methodology.md</a>.</li>
     </ul>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <div class="contact-row">
-      <span id="email">wdesu553@gmail.com</span>
-      <button class="copy-btn" id="copyEmail" type="button">Copy email</button>
-      <a href="https://x.com/0xrifuu">X @0xrifuu</a>
-      <span>Discord: zetzet44</span>
-      <a href="https://github.com/0xrifu">GitHub 0xrifu</a>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <div class="wrap">Testing stays inside frozen official scope, on my own test
-  accounts. Weak logic gets triaged down honestly rather than filed on hope.</div>
+  <div class="wrap">Testing stays inside frozen official scope, on my own
+  test accounts. Weak logic gets triaged down honestly rather than filed on
+  hope.</div>
 </footer>
 
 <script>
 (function(){
   "use strict";
-  var phases=[
-    {name:"Scope freeze",cmd:"$ scope --freeze",
-     desc:"Official scope, rules, exclusions, and payout terms verified and frozen in writing before any testing. Sub-surfaces without official source stay UNKNOWN, never guessed."},
-    {name:"Threat model",cmd:"$ threat-model",
-     desc:"Actors, assets, and trust boundaries enumerated. For each boundary, one attacker story: precondition, action, gain — plus the invariants whose break would move or freeze value."},
-    {name:"Surface",cmd:"$ surface --map",
-     desc:"Mapping only. Every asset class named in the scope text becomes a lane or a recorded exclusion — including client and SDK surfaces that touch in-scope assets."},
-    {name:"Deep",cmd:"$ hunt --root-to-root",
-     desc:"Value flows, authorization boundaries, and edge states checked root-to-root: integrators, lifecycle state changes, deployment and configuration drift."},
-    {name:"Chained",cmd:"$ hunt --chain",
-     desc:"A single bug is a signal. Sibling endpoints and second-order effects are hunted until the chain reaches fund movement or measurable persistence — or dies honestly."},
-    {name:"Architectural",cmd:"$ review --design",
-     desc:"Design assumptions, dependency trust, supply chain, signing UX, off-chain actors, and economic incentive misalignment."},
-    {name:"Protocol / crypto",cmd:"$ verify --protocol",
-     desc:"Signature binding, replay matrices, proof soundness, and setup assumptions, with formal verification where the target justifies it."},
-    {name:"Filing gate",cmd:"$ gate --check",
-     desc:"Demonstrated impact, explicit prerequisites, duplicate checks by root cause, official design verified, minimal reproduction. Weak logic is triaged down, not filed on hope."},
-    {name:"Disclosure",cmd:"$ disclose --after-fix",
-     desc:"Retest the exact claim after a fix. Public writeups appear only after a fix, a public advisory, or permission."}
+  var stages=[
+    {name:"Reported privately",cmd:"$ report --private",
+     desc:"A finding that passes the filing gate is reported through the program's own channel, with demonstrated impact and explicit prerequisites. Nothing is published at this stage."},
+    {name:"Fix / advisory / permission",cmd:"$ wait --disclosure",
+     desc:"The entry stays unwritten until a fix ships, a public advisory appears, or the affected project gives explicit permission. Pending reports leave no trace here."},
+    {name:"Retest",cmd:"$ retest --exact-claim",
+     desc:"After a fix, the exact original claim is retested. The writeup states what changed and what residual risk, if any, remains."},
+    {name:"Sanitized writeup",cmd:"$ writeup --sanitized",
+     desc:"Context, invariant, proof approach, and impact — with secrets, personal data, and anything still sensitive removed, following the template checklist."},
+    {name:"Indexed",cmd:"$ index --add",
+     desc:"The finished entry is added to the index with its disclosure date and evidence links. That is the first moment it becomes public here."}
   ];
-  var btns=document.getElementById("phaseBtns");
+  var btns=document.getElementById("stageBtns");
   var out=document.getElementById("consoleOut");
   function render(i){
-    var p=phases[i];
+    var s=stages[i];
     out.innerHTML="";
-    var cmd=document.createElement("div");cmd.className="cmd";cmd.textContent=p.cmd;
-    var desc=document.createElement("div");desc.className="desc";desc.textContent=p.desc;
+    var cmd=document.createElement("div");cmd.className="cmd";cmd.textContent=s.cmd;
+    var desc=document.createElement("div");desc.className="desc";desc.textContent=s.desc;
     var hint=document.createElement("div");hint.className="hint";
-    hint.textContent="Phase "+(i+1)+" of "+phases.length+" — "+p.name;
+    hint.textContent="Stage "+(i+1)+" of "+stages.length+" — "+s.name;
     out.appendChild(cmd);out.appendChild(desc);out.appendChild(hint);
     var all=btns.querySelectorAll("button");
     for(var j=0;j<all.length;j++){all[j].setAttribute("aria-pressed",j===i?"true":"false");}
   }
-  phases.forEach(function(p,i){
+  stages.forEach(function(s,i){
     var b=document.createElement("button");
-    b.type="button";b.textContent=p.name;b.setAttribute("aria-pressed","false");
+    b.type="button";b.textContent=s.name;b.setAttribute("aria-pressed","false");
     b.addEventListener("click",function(){render(i);});
     btns.appendChild(b);
   });
   render(0);
-
-  var copyBtn=document.getElementById("copyEmail");
-  copyBtn.addEventListener("click",function(){
-    var email=document.getElementById("email").textContent.trim();
-    function done(){copyBtn.textContent="Copied";setTimeout(function(){copyBtn.textContent="Copy email";},1600);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(email).then(done,function(){fallback();});
-    }else{fallback();}
-    function fallback(){
-      var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);
-      ta.select();try{document.execCommand("copy");done();}catch(e){}
-      document.body.removeChild(ta);
-    }
-  });
 })();
 </script>
 </body>
